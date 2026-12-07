@@ -110,12 +110,24 @@ class _SessionGateState extends State<_SessionGate> {
 
   Future<bool> _check() async {
     try {
-      final ok = await SessionService.isValid();
+      final ok = await SessionService.isValid().timeout(
+        SessionService.storageTimeout,
+      );
       if (!ok) await AuthService.signOut();
       return ok;
-    } catch (_) {
-      await AuthService.signOut();
-      return false;
+    } on Exception catch (error, stackTrace) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stackTrace,
+          library: 'CatStay session gate',
+          context: ErrorDescription(
+            'while checking the local login timestamp; continuing with the '
+            'Firebase session',
+          ),
+        ),
+      );
+      return true;
     }
   }
 

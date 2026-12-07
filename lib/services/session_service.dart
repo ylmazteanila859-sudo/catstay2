@@ -5,20 +5,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SessionService {
   static const _key = 'loginAt';
   static const maxAge = Duration(days: 15);
+  static const storageTimeout = Duration(seconds: 3);
 
   static Future<void> markLogin() async {
-    final p = await SharedPreferences.getInstance();
-    await p.setInt(_key, DateTime.now().millisecondsSinceEpoch);
+    final p = await SharedPreferences.getInstance().timeout(storageTimeout);
+    await p
+        .setInt(_key, DateTime.now().millisecondsSinceEpoch)
+        .timeout(storageTimeout);
   }
 
   static Future<void> clear() async {
-    final p = await SharedPreferences.getInstance();
-    await p.remove(_key);
+    final p = await SharedPreferences.getInstance().timeout(storageTimeout);
+    await p.remove(_key).timeout(storageTimeout);
   }
 
   /// True while the saved login is still fresh.
   static Future<bool> isValid() async {
-    final p = await SharedPreferences.getInstance();
+    final p = await SharedPreferences.getInstance().timeout(storageTimeout);
     final t = p.getInt(_key);
     if (t == null) {
       await markLogin(); // account that was signed in before this feature existed

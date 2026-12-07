@@ -37,8 +37,29 @@ class _LoginScreenState extends State<LoginScreen> {
           role: role,
         );
       }
-      await SessionService.markLogin();
-      if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+      String? sessionWarning;
+      try {
+        await SessionService.markLogin().timeout(SessionService.storageTimeout);
+      } on Exception catch (e, stackTrace) {
+        FlutterError.reportError(
+          FlutterErrorDetails(
+            exception: e,
+            stack: stackTrace,
+            library: 'CatStay session storage',
+            context: ErrorDescription('while saving the login timestamp'),
+          ),
+        );
+        sessionWarning =
+            'You are signed in, but this device could not save your session. '
+            'You may need to sign in again later.';
+      }
+      if (mounted) {
+        final messenger = ScaffoldMessenger.maybeOf(context);
+        Navigator.of(context).popUntil((r) => r.isFirst);
+        if (sessionWarning != null) {
+          messenger?.showSnackBar(SnackBar(content: Text(sessionWarning)));
+        }
+      }
     } on FirebaseAuthException catch (e) {
       if (mounted) setState(() => error = _authErrorMessage(e));
     } on FirebaseException catch (e) {

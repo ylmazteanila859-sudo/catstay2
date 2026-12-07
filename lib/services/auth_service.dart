@@ -91,7 +91,7 @@ class AuthService {
       _auth.sendPasswordResetEmail(email: email.trim());
 
   static Future<void> signOut() async {
-    await SessionService.clear();
     await _auth.signOut();
+    await SessionService.clear();
   }
 }

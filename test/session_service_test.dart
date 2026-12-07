@@ -12,15 +12,33 @@ void main() {
 
   test('fresh sessions stay valid', () async {
     final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('loginAt', DateTime.now().subtract(const Duration(days: 14)).millisecondsSinceEpoch);
+    prefs.setInt(
+      'loginAt',
+      DateTime.now().subtract(const Duration(days: 14)).millisecondsSinceEpoch,
+    );
 
     expect(await SessionService.isValid(), isTrue);
-    expect((await SharedPreferences.getInstance()).getInt('loginAt'), isNotNull);
+    expect(
+      (await SharedPreferences.getInstance()).getInt('loginAt'),
+      isNotNull,
+    );
+  });
+
+  test('markLogin saves the current login timestamp', () async {
+    await SessionService.markLogin();
+
+    expect(
+      (await SharedPreferences.getInstance()).getInt('loginAt'),
+      isNotNull,
+    );
   });
 
   test('expired sessions are rejected at the 15-day cutoff', () async {
     final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('loginAt', DateTime.now().subtract(SessionService.maxAge).millisecondsSinceEpoch);
+    prefs.setInt(
+      'loginAt',
+      DateTime.now().subtract(SessionService.maxAge).millisecondsSinceEpoch,
+    );
 
     expect(await SessionService.isValid(), isFalse);
     expect((await SharedPreferences.getInstance()).getInt('loginAt'), isNull);

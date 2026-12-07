@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "705336067913",
+    "project_id": "catstay-e38ea",
+    "storage_bucket": "catstay-e38ea.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:705336067913:android:3a7705c4656722f2a17c98",
+        "android_client_info": {
+          "package_name": "com.catstay.catstay"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCm9uxlyRcjUtoldhif6-hSRb0H_ZcIW1k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:705336067913:android:63ebf1b1bd617aeba17c98",
+        "android_client_info": {
+          "package_name": "com.stay.catstay"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCm9uxlyRcjUtoldhif6-hSRb0H_ZcIW1k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

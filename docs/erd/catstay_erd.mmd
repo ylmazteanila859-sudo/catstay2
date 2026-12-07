@@ -1,0 +1,181 @@
+erDiagram
+    USER_PROFILE ||--o{ LISTING : owns
+    USER_PROFILE ||--o{ RESERVATION : student
+    USER_PROFILE ||--o{ RESERVATION : owner
+    LISTING ||--o{ RESERVATION : requested_for
+    USER_PROFILE ||--o{ CONVERSATION : student
+    USER_PROFILE ||--o{ CONVERSATION : owner
+    LISTING ||--o{ CONVERSATION : about
+    CONVERSATION ||--o{ MESSAGE : contains
+    USER_PROFILE ||--o{ MESSAGE : sends
+    USER_PROFILE ||--o{ FAVORITE : saves
+    LISTING ||--o{ FAVORITE : saved_as
+    USER_PROFILE ||--o{ VIEWED_LISTING : views
+    LISTING ||--o{ VIEWED_LISTING : viewed_item
+    LISTING ||--o{ PRICE_HISTORY : has_prices
+    LISTING ||--o{ ROOM_COMMENT : has_comments
+    USER_PROFILE ||--o{ ROOM_COMMENT : writes
+    USER_PROFILE ||--o{ OWNER_RATING : receives
+    USER_PROFILE ||--o{ OWNER_RATING : submits
+    LISTING ||--o{ OWNER_RATING : rated_listing
+    RESERVATION ||--o| OWNER_RATING : rated_stay
+    USER_PROFILE ||--o{ NOTIFICATION : receives
+    USER_PROFILE ||--o{ NOTIFICATION : triggers
+    LISTING o|--o{ NOTIFICATION : optional_listing
+    CONVERSATION o|--o{ NOTIFICATION : optional_conversation
+    LISTING ||--o{ ROOM_ALERT : announced_in
+    USER_PROFILE ||--o{ ROOM_ALERT : posted_by
+    USER_PROFILE ||--o{ REPORT : reports
+    USER_PROFILE o|--o{ REPORT : optional_commenter
+    LISTING o|--o{ REPORT : optional_listing
+    USER_PROFILE ||--o{ AUDIT_LOG : administers
+
+    USER_PROFILE {
+        string uid PK "users/{uid}"
+        string name
+        string email
+        string role "student, owner, admin"
+        string status "active, suspended, banned"
+        boolean approved
+        timestamp suspendedUntil
+        timestamp lastSeenNotifications
+        timestamp createdAt
+    }
+    LISTING {
+        string id PK "listings/{id}"
+        string ownerId FK
+        string ownerName
+        string name
+        string description
+        string address
+        double lat
+        double lng
+        string gender
+        string houseRules
+        string curfew
+        double monthlyRent
+        double deposit
+        double otherFees
+        integer availableRooms
+        string status
+        string_array roomTypes
+        map images
+        map utilities
+        timestamp priceUpdatedAt
+    }
+    RESERVATION {
+        string id PK "reservations/{id}"
+        string listingId FK
+        string listingName
+        string studentId FK
+        string studentName
+        string ownerId FK
+        timestamp moveIn
+        string status
+        timestamp createdAt
+    }
+    CONVERSATION {
+        string id PK "listingId_studentId"
+        string listingId FK
+        string studentId FK
+        string studentName
+        string ownerId FK
+        string ownerName
+        string_array participants
+        string lastMessage
+        timestamp updatedAt
+    }
+    MESSAGE {
+        string id PK "conversations/{id}/messages/{mid}"
+        string conversationId FK
+        string senderId FK
+        string text
+        timestamp createdAt
+    }
+    FAVORITE {
+        string userId PK, FK "users/{uid}/favorites/{listingId}"
+        string listingId PK, FK
+        timestamp createdAt
+    }
+    VIEWED_LISTING {
+        string userId PK, FK "users/{uid}/viewed/{listingId}"
+        string listingId PK, FK
+        timestamp at
+    }
+    PRICE_HISTORY {
+        string id PK "listings/{id}/priceHistory/{pid}"
+        string listingId FK
+        double monthlyRent
+        double deposit
+        double otherFees
+        timestamp at
+    }
+    ROOM_COMMENT {
+        string listingId PK, FK "listings/{id}/comments/{studentId}"
+        string studentId PK, FK
+        string userId "same student as studentId"
+        string userName
+        string text
+        timestamp updatedAt
+    }
+    OWNER_RATING {
+        string ownerId PK, FK "ownerRatings/{ownerId}/ratings/{studentId}"
+        string studentId PK, FK
+        string userId "same student as studentId"
+        string listingId FK
+        string reservationId FK
+        string userName
+        integer rating
+        timestamp updatedAt
+    }
+    NOTIFICATION {
+        string id PK "notifications/{id}"
+        string toUid FK
+        string fromUid FK
+        string type
+        string title
+        string body
+        string listingId "optional reference"
+        string convoId "optional reference"
+        timestamp createdAt
+    }
+    ROOM_ALERT {
+        string id PK "roomAlerts/{id}"
+        string listingId FK
+        string ownerId FK
+        string listingName
+        string type
+        integer rooms
+        double rent
+        double lat
+        double lng
+        timestamp createdAt
+    }
+    REPORT {
+        string id PK "reports/{id}"
+        string type
+        string listingId FK "optional"
+        string commenterId FK "optional"
+        string commenterName
+        string reportedBy FK
+        string reason
+        timestamp createdAt
+    }
+    AUDIT_LOG {
+        string id PK "auditLogs/{id}"
+        string admin FK
+        string action
+        string target
+        timestamp at
+    }
+    ANNOUNCEMENT {
+        string id PK "announcements/{id}"
+        string title
+        string body
+        string audience
+        timestamp createdAt
+    }
+    APP_SETTING {
+        string id PK "settings/app"
+        string heroUrl
+    }

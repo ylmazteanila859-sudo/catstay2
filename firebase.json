@@ -1,0 +1,28 @@
+{
+  "firestore": {
+    "rules": "catstay/firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "catstay-e38ea",
+          "appId": "1:705336067913:android:3a7705c4656722f2a17c98",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "catstay-e38ea",
+          "configurations": {
+            "android": "1:705336067913:android:3a7705c4656722f2a17c98",
+            "ios": "1:705336067913:ios:bf4466915688ee5ba17c98",
+            "macos": "1:705336067913:ios:bf4466915688ee5ba17c98",
+            "web": "1:705336067913:web:d4178d54252a289da17c98",
+            "windows": "1:705336067913:web:907cad43d8e7eddea17c98"
+          }
+        }
+      }
+    }
+  }
+}

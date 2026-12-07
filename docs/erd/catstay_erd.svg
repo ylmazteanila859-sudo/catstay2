@@ -1,0 +1,804 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="3792" viewBox="0 0 3200 3792">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="70" y="42" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#0f172a">CatStay Firestore ERD - Tables and Cardinality</text>
+<text x="70" y="63" font-family="Arial,sans-serif" font-size="14" fill="#475569">PK = primary key; FK = foreign key; embedded maps and arrays stay within their Firestore document.</text>
+<rect x="70" y="140" width="980" height="352" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<rect x="70" y="140" width="980" height="42" fill="#e0f2fe"/>
+<text x="84" y="168" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#0c4a6e">USER_PROFILE</text>
+<text x="84" y="199" font-family="Arial,sans-serif" font-size="12" fill="#0c4a6e">users/{uid}</text>
+<line x1="70" y1="240" x2="1050" y2="240" stroke="#0369a1" stroke-width="1"/>
+<text x="82" y="230" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">COLUMN</text>
+<text x="432" y="230" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">TYPE</text>
+<text x="602" y="230" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">KEY / REFERENCE</text>
+<line x1="70" y1="268" x2="1050" y2="268" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="259" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">uid</text>
+<text x="432" y="259" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="259" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="70" y1="296" x2="1050" y2="296" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="287" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">name</text>
+<text x="432" y="287" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="287" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="324" x2="1050" y2="324" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="315" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">email</text>
+<text x="432" y="315" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="315" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="352" x2="1050" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="343" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">role</text>
+<text x="432" y="343" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="343" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="380" x2="1050" y2="380" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="371" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">status</text>
+<text x="432" y="371" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="371" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="408" x2="1050" y2="408" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="399" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">approved</text>
+<text x="432" y="399" font-family="Arial,sans-serif" font-size="13" fill="#334155">boolean</text>
+<text x="602" y="399" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="436" x2="1050" y2="436" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="427" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">suspendedUntil</text>
+<text x="432" y="427" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="602" y="427" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="464" x2="1050" y2="464" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="455" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">lastSeenNotifications</text>
+<text x="432" y="455" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="602" y="455" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="492" x2="1050" y2="492" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="483" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">createdAt</text>
+<text x="432" y="483" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="602" y="483" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="1110" y="140" width="980" height="660" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="1110" y="140" width="980" height="42" fill="#dcfce7"/>
+<text x="1124" y="168" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#14532d">LISTING</text>
+<text x="1124" y="199" font-family="Arial,sans-serif" font-size="12" fill="#14532d">listings/{id}</text>
+<line x1="1110" y1="240" x2="2090" y2="240" stroke="#15803d" stroke-width="1"/>
+<text x="1122" y="230" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">COLUMN</text>
+<text x="1472" y="230" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">TYPE</text>
+<text x="1642" y="230" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">KEY / REFERENCE</text>
+<line x1="1110" y1="268" x2="2090" y2="268" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="259" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="1472" y="259" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="259" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="1110" y1="296" x2="2090" y2="296" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="287" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ownerId</text>
+<text x="1472" y="287" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="287" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="1110" y1="324" x2="2090" y2="324" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="315" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ownerName</text>
+<text x="1472" y="315" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="315" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="352" x2="2090" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="343" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">name</text>
+<text x="1472" y="343" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="343" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="380" x2="2090" y2="380" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="371" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">description</text>
+<text x="1472" y="371" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="371" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="408" x2="2090" y2="408" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="399" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">address</text>
+<text x="1472" y="399" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="399" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="436" x2="2090" y2="436" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="427" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">lat</text>
+<text x="1472" y="427" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="1642" y="427" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="464" x2="2090" y2="464" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="455" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">lng</text>
+<text x="1472" y="455" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="1642" y="455" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="492" x2="2090" y2="492" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="483" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">gender</text>
+<text x="1472" y="483" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="483" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="520" x2="2090" y2="520" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="511" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">houseRules</text>
+<text x="1472" y="511" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="511" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="548" x2="2090" y2="548" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="539" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">curfew</text>
+<text x="1472" y="539" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="539" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="576" x2="2090" y2="576" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="567" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">monthlyRent</text>
+<text x="1472" y="567" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="1642" y="567" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="604" x2="2090" y2="604" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="595" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">deposit</text>
+<text x="1472" y="595" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="1642" y="595" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="632" x2="2090" y2="632" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="623" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">otherFees</text>
+<text x="1472" y="623" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="1642" y="623" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="660" x2="2090" y2="660" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="651" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">availableRooms</text>
+<text x="1472" y="651" font-family="Arial,sans-serif" font-size="13" fill="#334155">integer</text>
+<text x="1642" y="651" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="688" x2="2090" y2="688" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="679" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">status</text>
+<text x="1472" y="679" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="679" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="716" x2="2090" y2="716" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="707" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">roomTypes</text>
+<text x="1472" y="707" font-family="Arial,sans-serif" font-size="13" fill="#334155">string_array</text>
+<text x="1642" y="707" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="744" x2="2090" y2="744" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="735" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">images</text>
+<text x="1472" y="735" font-family="Arial,sans-serif" font-size="13" fill="#334155">map</text>
+<text x="1642" y="735" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="772" x2="2090" y2="772" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="763" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">utilities</text>
+<text x="1472" y="763" font-family="Arial,sans-serif" font-size="13" fill="#334155">map</text>
+<text x="1642" y="763" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="800" x2="2090" y2="800" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="791" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">priceUpdatedAt</text>
+<text x="1472" y="791" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="1642" y="791" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="2150" y="140" width="980" height="352" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<rect x="2150" y="140" width="980" height="42" fill="#fef3c7"/>
+<text x="2164" y="168" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#78350f">RESERVATION</text>
+<text x="2164" y="199" font-family="Arial,sans-serif" font-size="12" fill="#78350f">reservations/{id}</text>
+<line x1="2150" y1="240" x2="3130" y2="240" stroke="#b45309" stroke-width="1"/>
+<text x="2162" y="230" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">COLUMN</text>
+<text x="2512" y="230" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">TYPE</text>
+<text x="2682" y="230" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">KEY / REFERENCE</text>
+<line x1="2150" y1="268" x2="3130" y2="268" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="259" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="2512" y="259" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="259" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="2150" y1="296" x2="3130" y2="296" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="287" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingId</text>
+<text x="2512" y="287" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="287" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; LISTING</text>
+<line x1="2150" y1="324" x2="3130" y2="324" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="315" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingName</text>
+<text x="2512" y="315" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="315" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="352" x2="3130" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="343" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">studentId</text>
+<text x="2512" y="343" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="343" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="2150" y1="380" x2="3130" y2="380" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="371" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">studentName</text>
+<text x="2512" y="371" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="371" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="408" x2="3130" y2="408" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="399" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ownerId</text>
+<text x="2512" y="399" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="399" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="2150" y1="436" x2="3130" y2="436" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="427" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">moveIn</text>
+<text x="2512" y="427" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="2682" y="427" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="464" x2="3130" y2="464" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="455" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">status</text>
+<text x="2512" y="455" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="455" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="492" x2="3130" y2="492" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="483" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">createdAt</text>
+<text x="2512" y="483" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="2682" y="483" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="70" y="848" width="980" height="352" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<rect x="70" y="848" width="980" height="42" fill="#e0f2fe"/>
+<text x="84" y="876" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#0c4a6e">CONVERSATION</text>
+<text x="84" y="907" font-family="Arial,sans-serif" font-size="12" fill="#0c4a6e"></text>
+<line x1="70" y1="948" x2="1050" y2="948" stroke="#0369a1" stroke-width="1"/>
+<text x="82" y="938" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">COLUMN</text>
+<text x="432" y="938" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">TYPE</text>
+<text x="602" y="938" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">KEY / REFERENCE</text>
+<line x1="70" y1="976" x2="1050" y2="976" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="967" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="432" y="967" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="967" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="70" y1="1004" x2="1050" y2="1004" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="995" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingId</text>
+<text x="432" y="995" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="995" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; LISTING</text>
+<line x1="70" y1="1032" x2="1050" y2="1032" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1023" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">studentId</text>
+<text x="432" y="1023" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1023" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="70" y1="1060" x2="1050" y2="1060" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1051" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">studentName</text>
+<text x="432" y="1051" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1051" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="1088" x2="1050" y2="1088" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1079" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ownerId</text>
+<text x="432" y="1079" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1079" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="70" y1="1116" x2="1050" y2="1116" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1107" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ownerName</text>
+<text x="432" y="1107" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1107" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="1144" x2="1050" y2="1144" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1135" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">participants</text>
+<text x="432" y="1135" font-family="Arial,sans-serif" font-size="13" fill="#334155">string_array</text>
+<text x="602" y="1135" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="1172" x2="1050" y2="1172" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1163" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">lastMessage</text>
+<text x="432" y="1163" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1163" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="1200" x2="1050" y2="1200" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1191" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">updatedAt</text>
+<text x="432" y="1191" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="602" y="1191" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="1110" y="848" width="980" height="240" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="1110" y="848" width="980" height="42" fill="#dcfce7"/>
+<text x="1124" y="876" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#14532d">MESSAGE</text>
+<text x="1124" y="907" font-family="Arial,sans-serif" font-size="12" fill="#14532d">conversations/{id}/messages/{mid}</text>
+<line x1="1110" y1="948" x2="2090" y2="948" stroke="#15803d" stroke-width="1"/>
+<text x="1122" y="938" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">COLUMN</text>
+<text x="1472" y="938" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">TYPE</text>
+<text x="1642" y="938" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">KEY / REFERENCE</text>
+<line x1="1110" y1="976" x2="2090" y2="976" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="967" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="1472" y="967" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="967" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="1110" y1="1004" x2="2090" y2="1004" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="995" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">conversationId</text>
+<text x="1472" y="995" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="995" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; CONVERSATION</text>
+<line x1="1110" y1="1032" x2="2090" y2="1032" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1023" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">senderId</text>
+<text x="1472" y="1023" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1023" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="1110" y1="1060" x2="2090" y2="1060" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1051" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">text</text>
+<text x="1472" y="1051" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1051" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="1088" x2="2090" y2="1088" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1079" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">createdAt</text>
+<text x="1472" y="1079" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="1642" y="1079" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="2150" y="848" width="980" height="184" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<rect x="2150" y="848" width="980" height="42" fill="#fef3c7"/>
+<text x="2164" y="876" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#78350f">FAVORITE</text>
+<text x="2164" y="907" font-family="Arial,sans-serif" font-size="12" fill="#78350f">users/{uid}/favorites/{listingId}</text>
+<line x1="2150" y1="948" x2="3130" y2="948" stroke="#b45309" stroke-width="1"/>
+<text x="2162" y="938" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">COLUMN</text>
+<text x="2512" y="938" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">TYPE</text>
+<text x="2682" y="938" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">KEY / REFERENCE</text>
+<line x1="2150" y1="976" x2="3130" y2="976" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="967" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">userId</text>
+<text x="2512" y="967" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="967" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK, FK -&gt; USER_PROFILE</text>
+<line x1="2150" y1="1004" x2="3130" y2="1004" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="995" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingId</text>
+<text x="2512" y="995" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="995" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK, FK -&gt; LISTING</text>
+<line x1="2150" y1="1032" x2="3130" y2="1032" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1023" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">createdAt</text>
+<text x="2512" y="1023" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="2682" y="1023" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="70" y="1248" width="980" height="184" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<rect x="70" y="1248" width="980" height="42" fill="#e0f2fe"/>
+<text x="84" y="1276" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#0c4a6e">VIEWED_LISTING</text>
+<text x="84" y="1307" font-family="Arial,sans-serif" font-size="12" fill="#0c4a6e">users/{uid}/viewed/{listingId}</text>
+<line x1="70" y1="1348" x2="1050" y2="1348" stroke="#0369a1" stroke-width="1"/>
+<text x="82" y="1338" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">COLUMN</text>
+<text x="432" y="1338" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">TYPE</text>
+<text x="602" y="1338" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">KEY / REFERENCE</text>
+<line x1="70" y1="1376" x2="1050" y2="1376" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1367" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">userId</text>
+<text x="432" y="1367" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1367" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK, FK -&gt; USER_PROFILE</text>
+<line x1="70" y1="1404" x2="1050" y2="1404" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1395" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingId</text>
+<text x="432" y="1395" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1395" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK, FK -&gt; LISTING</text>
+<line x1="70" y1="1432" x2="1050" y2="1432" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1423" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">at</text>
+<text x="432" y="1423" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="602" y="1423" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="1110" y="1248" width="980" height="268" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="1110" y="1248" width="980" height="42" fill="#dcfce7"/>
+<text x="1124" y="1276" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#14532d">PRICE_HISTORY</text>
+<text x="1124" y="1307" font-family="Arial,sans-serif" font-size="12" fill="#14532d">listings/{id}/priceHistory/{pid}</text>
+<line x1="1110" y1="1348" x2="2090" y2="1348" stroke="#15803d" stroke-width="1"/>
+<text x="1122" y="1338" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">COLUMN</text>
+<text x="1472" y="1338" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">TYPE</text>
+<text x="1642" y="1338" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">KEY / REFERENCE</text>
+<line x1="1110" y1="1376" x2="2090" y2="1376" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1367" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="1472" y="1367" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1367" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="1110" y1="1404" x2="2090" y2="1404" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1395" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingId</text>
+<text x="1472" y="1395" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1395" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; LISTING</text>
+<line x1="1110" y1="1432" x2="2090" y2="1432" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1423" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">monthlyRent</text>
+<text x="1472" y="1423" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="1642" y="1423" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="1460" x2="2090" y2="1460" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1451" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">deposit</text>
+<text x="1472" y="1451" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="1642" y="1451" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="1488" x2="2090" y2="1488" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1479" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">otherFees</text>
+<text x="1472" y="1479" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="1642" y="1479" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="1516" x2="2090" y2="1516" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1507" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">at</text>
+<text x="1472" y="1507" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="1642" y="1507" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="2150" y="1248" width="980" height="268" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<rect x="2150" y="1248" width="980" height="42" fill="#fef3c7"/>
+<text x="2164" y="1276" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#78350f">ROOM_COMMENT</text>
+<text x="2164" y="1307" font-family="Arial,sans-serif" font-size="12" fill="#78350f">listings/{id}/comments/{studentId}</text>
+<line x1="2150" y1="1348" x2="3130" y2="1348" stroke="#b45309" stroke-width="1"/>
+<text x="2162" y="1338" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">COLUMN</text>
+<text x="2512" y="1338" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">TYPE</text>
+<text x="2682" y="1338" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">KEY / REFERENCE</text>
+<line x1="2150" y1="1376" x2="3130" y2="1376" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1367" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingId</text>
+<text x="2512" y="1367" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="1367" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK, FK -&gt; LISTING</text>
+<line x1="2150" y1="1404" x2="3130" y2="1404" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1395" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">studentId</text>
+<text x="2512" y="1395" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="1395" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK, FK -&gt; USER_PROFILE</text>
+<line x1="2150" y1="1432" x2="3130" y2="1432" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1423" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">userId</text>
+<text x="2512" y="1423" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="1423" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="1460" x2="3130" y2="1460" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1451" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">userName</text>
+<text x="2512" y="1451" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="1451" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="1488" x2="3130" y2="1488" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1479" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">text</text>
+<text x="2512" y="1479" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="1479" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="1516" x2="3130" y2="1516" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1507" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">updatedAt</text>
+<text x="2512" y="1507" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="2682" y="1507" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="70" y="1564" width="980" height="324" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<rect x="70" y="1564" width="980" height="42" fill="#e0f2fe"/>
+<text x="84" y="1592" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#0c4a6e">OWNER_RATING</text>
+<text x="84" y="1623" font-family="Arial,sans-serif" font-size="12" fill="#0c4a6e">ownerRatings/{ownerId}/ratings/{studentId}</text>
+<line x1="70" y1="1664" x2="1050" y2="1664" stroke="#0369a1" stroke-width="1"/>
+<text x="82" y="1654" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">COLUMN</text>
+<text x="432" y="1654" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">TYPE</text>
+<text x="602" y="1654" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">KEY / REFERENCE</text>
+<line x1="70" y1="1692" x2="1050" y2="1692" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1683" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ownerId</text>
+<text x="432" y="1683" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1683" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK, FK -&gt; USER_PROFILE</text>
+<line x1="70" y1="1720" x2="1050" y2="1720" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1711" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">studentId</text>
+<text x="432" y="1711" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1711" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK, FK -&gt; USER_PROFILE</text>
+<line x1="70" y1="1748" x2="1050" y2="1748" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1739" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">userId</text>
+<text x="432" y="1739" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1739" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="1776" x2="1050" y2="1776" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1767" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingId</text>
+<text x="432" y="1767" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1767" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; LISTING</text>
+<line x1="70" y1="1804" x2="1050" y2="1804" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1795" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">reservationId</text>
+<text x="432" y="1795" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1795" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; RESERVATION</text>
+<line x1="70" y1="1832" x2="1050" y2="1832" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1823" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">userName</text>
+<text x="432" y="1823" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="1823" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="1860" x2="1050" y2="1860" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1851" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">rating</text>
+<text x="432" y="1851" font-family="Arial,sans-serif" font-size="13" fill="#334155">integer</text>
+<text x="602" y="1851" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="1888" x2="1050" y2="1888" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="1879" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">updatedAt</text>
+<text x="432" y="1879" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="602" y="1879" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="1110" y="1564" width="980" height="352" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="1110" y="1564" width="980" height="42" fill="#dcfce7"/>
+<text x="1124" y="1592" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#14532d">NOTIFICATION</text>
+<text x="1124" y="1623" font-family="Arial,sans-serif" font-size="12" fill="#14532d">notifications/{id}</text>
+<line x1="1110" y1="1664" x2="2090" y2="1664" stroke="#15803d" stroke-width="1"/>
+<text x="1122" y="1654" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">COLUMN</text>
+<text x="1472" y="1654" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">TYPE</text>
+<text x="1642" y="1654" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">KEY / REFERENCE</text>
+<line x1="1110" y1="1692" x2="2090" y2="1692" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1683" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="1472" y="1683" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1683" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="1110" y1="1720" x2="2090" y2="1720" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1711" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">toUid</text>
+<text x="1472" y="1711" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1711" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="1110" y1="1748" x2="2090" y2="1748" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1739" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">fromUid</text>
+<text x="1472" y="1739" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1739" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="1110" y1="1776" x2="2090" y2="1776" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1767" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">type</text>
+<text x="1472" y="1767" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1767" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="1804" x2="2090" y2="1804" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1795" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">title</text>
+<text x="1472" y="1795" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1795" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="1832" x2="2090" y2="1832" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1823" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">body</text>
+<text x="1472" y="1823" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1823" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="1860" x2="2090" y2="1860" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1851" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingId</text>
+<text x="1472" y="1851" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1851" font-family="Arial,sans-serif" font-size="13" fill="#334155">-&gt; LISTING</text>
+<line x1="1110" y1="1888" x2="2090" y2="1888" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1879" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">convoId</text>
+<text x="1472" y="1879" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="1879" font-family="Arial,sans-serif" font-size="13" fill="#334155">-&gt; CONVERSATION</text>
+<line x1="1110" y1="1916" x2="2090" y2="1916" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="1907" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">createdAt</text>
+<text x="1472" y="1907" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="1642" y="1907" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="2150" y="1564" width="980" height="380" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<rect x="2150" y="1564" width="980" height="42" fill="#fef3c7"/>
+<text x="2164" y="1592" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#78350f">ROOM_ALERT</text>
+<text x="2164" y="1623" font-family="Arial,sans-serif" font-size="12" fill="#78350f">roomAlerts/{id}</text>
+<line x1="2150" y1="1664" x2="3130" y2="1664" stroke="#b45309" stroke-width="1"/>
+<text x="2162" y="1654" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">COLUMN</text>
+<text x="2512" y="1654" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">TYPE</text>
+<text x="2682" y="1654" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">KEY / REFERENCE</text>
+<line x1="2150" y1="1692" x2="3130" y2="1692" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1683" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="2512" y="1683" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="1683" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="2150" y1="1720" x2="3130" y2="1720" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1711" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingId</text>
+<text x="2512" y="1711" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="1711" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; LISTING</text>
+<line x1="2150" y1="1748" x2="3130" y2="1748" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1739" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ownerId</text>
+<text x="2512" y="1739" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="1739" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="2150" y1="1776" x2="3130" y2="1776" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1767" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingName</text>
+<text x="2512" y="1767" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="1767" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="1804" x2="3130" y2="1804" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1795" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">type</text>
+<text x="2512" y="1795" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="1795" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="1832" x2="3130" y2="1832" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1823" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">rooms</text>
+<text x="2512" y="1823" font-family="Arial,sans-serif" font-size="13" fill="#334155">integer</text>
+<text x="2682" y="1823" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="1860" x2="3130" y2="1860" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1851" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">rent</text>
+<text x="2512" y="1851" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="2682" y="1851" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="1888" x2="3130" y2="1888" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1879" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">lat</text>
+<text x="2512" y="1879" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="2682" y="1879" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="1916" x2="3130" y2="1916" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1907" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">lng</text>
+<text x="2512" y="1907" font-family="Arial,sans-serif" font-size="13" fill="#334155">double</text>
+<text x="2682" y="1907" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="1944" x2="3130" y2="1944" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="1935" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">createdAt</text>
+<text x="2512" y="1935" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="2682" y="1935" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="70" y="1992" width="980" height="324" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<rect x="70" y="1992" width="980" height="42" fill="#e0f2fe"/>
+<text x="84" y="2020" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#0c4a6e">REPORT</text>
+<text x="84" y="2051" font-family="Arial,sans-serif" font-size="12" fill="#0c4a6e">reports/{id}</text>
+<line x1="70" y1="2092" x2="1050" y2="2092" stroke="#0369a1" stroke-width="1"/>
+<text x="82" y="2082" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">COLUMN</text>
+<text x="432" y="2082" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">TYPE</text>
+<text x="602" y="2082" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">KEY / REFERENCE</text>
+<line x1="70" y1="2120" x2="1050" y2="2120" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="2111" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="432" y="2111" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="2111" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="70" y1="2148" x2="1050" y2="2148" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="2139" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">type</text>
+<text x="432" y="2139" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="2139" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="2176" x2="1050" y2="2176" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="2167" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">listingId</text>
+<text x="432" y="2167" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="2167" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; LISTING</text>
+<line x1="70" y1="2204" x2="1050" y2="2204" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="2195" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">commenterId</text>
+<text x="432" y="2195" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="2195" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="70" y1="2232" x2="1050" y2="2232" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="2223" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">commenterName</text>
+<text x="432" y="2223" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="2223" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="2260" x2="1050" y2="2260" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="2251" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">reportedBy</text>
+<text x="432" y="2251" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="2251" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="70" y1="2288" x2="1050" y2="2288" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="2279" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">reason</text>
+<text x="432" y="2279" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="2279" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="70" y1="2316" x2="1050" y2="2316" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="2307" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">createdAt</text>
+<text x="432" y="2307" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="602" y="2307" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="1110" y="1992" width="980" height="240" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="1110" y="1992" width="980" height="42" fill="#dcfce7"/>
+<text x="1124" y="2020" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#14532d">AUDIT_LOG</text>
+<text x="1124" y="2051" font-family="Arial,sans-serif" font-size="12" fill="#14532d">auditLogs/{id}</text>
+<line x1="1110" y1="2092" x2="2090" y2="2092" stroke="#15803d" stroke-width="1"/>
+<text x="1122" y="2082" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">COLUMN</text>
+<text x="1472" y="2082" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">TYPE</text>
+<text x="1642" y="2082" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#14532d">KEY / REFERENCE</text>
+<line x1="1110" y1="2120" x2="2090" y2="2120" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="2111" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="1472" y="2111" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="2111" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="1110" y1="2148" x2="2090" y2="2148" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="2139" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">admin</text>
+<text x="1472" y="2139" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="2139" font-family="Arial,sans-serif" font-size="13" fill="#334155">FK -&gt; USER_PROFILE</text>
+<line x1="1110" y1="2176" x2="2090" y2="2176" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="2167" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">action</text>
+<text x="1472" y="2167" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="2167" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="2204" x2="2090" y2="2204" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="2195" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">target</text>
+<text x="1472" y="2195" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="1642" y="2195" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="1110" y1="2232" x2="2090" y2="2232" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1122" y="2223" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">at</text>
+<text x="1472" y="2223" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="1642" y="2223" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="2150" y="1992" width="980" height="240" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<rect x="2150" y="1992" width="980" height="42" fill="#fef3c7"/>
+<text x="2164" y="2020" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#78350f">ANNOUNCEMENT</text>
+<text x="2164" y="2051" font-family="Arial,sans-serif" font-size="12" fill="#78350f">announcements/{id}</text>
+<line x1="2150" y1="2092" x2="3130" y2="2092" stroke="#b45309" stroke-width="1"/>
+<text x="2162" y="2082" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">COLUMN</text>
+<text x="2512" y="2082" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">TYPE</text>
+<text x="2682" y="2082" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#78350f">KEY / REFERENCE</text>
+<line x1="2150" y1="2120" x2="3130" y2="2120" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="2111" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="2512" y="2111" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="2111" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="2150" y1="2148" x2="3130" y2="2148" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="2139" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">title</text>
+<text x="2512" y="2139" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="2139" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="2176" x2="3130" y2="2176" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="2167" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">body</text>
+<text x="2512" y="2167" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="2167" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="2204" x2="3130" y2="2204" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="2195" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">audience</text>
+<text x="2512" y="2195" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="2682" y="2195" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<line x1="2150" y1="2232" x2="3130" y2="2232" stroke="#cbd5e1" stroke-width="1"/>
+<text x="2162" y="2223" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">createdAt</text>
+<text x="2512" y="2223" font-family="Arial,sans-serif" font-size="13" fill="#334155">timestamp</text>
+<text x="2682" y="2223" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<rect x="70" y="2364" width="980" height="156" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<rect x="70" y="2364" width="980" height="42" fill="#e0f2fe"/>
+<text x="84" y="2392" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#0c4a6e">APP_SETTING</text>
+<text x="84" y="2423" font-family="Arial,sans-serif" font-size="12" fill="#0c4a6e">settings/app</text>
+<line x1="70" y1="2464" x2="1050" y2="2464" stroke="#0369a1" stroke-width="1"/>
+<text x="82" y="2454" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">COLUMN</text>
+<text x="432" y="2454" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">TYPE</text>
+<text x="602" y="2454" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">KEY / REFERENCE</text>
+<line x1="70" y1="2492" x2="1050" y2="2492" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="2483" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">id</text>
+<text x="432" y="2483" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="2483" font-family="Arial,sans-serif" font-size="13" fill="#334155">PK</text>
+<line x1="70" y1="2520" x2="1050" y2="2520" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="2511" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">heroUrl</text>
+<text x="432" y="2511" font-family="Arial,sans-serif" font-size="13" fill="#334155">string</text>
+<text x="602" y="2511" font-family="Arial,sans-serif" font-size="13" fill="#334155"></text>
+<text x="50" y="2608" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#0f172a">RELATIONSHIPS AND CARDINALITY</text>
+<rect x="50" y="2633" width="3100" height="44" fill="#e2e8f0"/>
+<text x="62" y="2660" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#1e293b">LEFT TABLE</text>
+<text x="662" y="2660" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#1e293b">RELATION / FK</text>
+<text x="1262" y="2660" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#1e293b">RIGHT TABLE</text>
+<text x="1862" y="2660" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#1e293b">LEFT CARDINALITY (per right row)</text>
+<text x="2512" y="2660" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#1e293b">RIGHT CARDINALITY (per left row)</text>
+<text x="62" y="2699" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="2699" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">owns</text>
+<text x="1262" y="2699" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="1862" y="2699" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="2699" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="2711" x2="3150" y2="2711" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="2711" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="2733" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="2733" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">student</text>
+<text x="1262" y="2733" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">RESERVATION</text>
+<text x="1862" y="2733" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="2733" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="2745" x2="3150" y2="2745" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="2767" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="2767" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">owner</text>
+<text x="1262" y="2767" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">RESERVATION</text>
+<text x="1862" y="2767" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="2767" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="2779" x2="3150" y2="2779" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="2779" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="2801" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="662" y="2801" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">requested_for</text>
+<text x="1262" y="2801" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">RESERVATION</text>
+<text x="1862" y="2801" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="2801" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="2813" x2="3150" y2="2813" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="2835" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="2835" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">student</text>
+<text x="1262" y="2835" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">CONVERSATION</text>
+<text x="1862" y="2835" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="2835" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="2847" x2="3150" y2="2847" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="2847" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="2869" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="2869" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">owner</text>
+<text x="1262" y="2869" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">CONVERSATION</text>
+<text x="1862" y="2869" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="2869" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="2881" x2="3150" y2="2881" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="2903" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="662" y="2903" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">about</text>
+<text x="1262" y="2903" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">CONVERSATION</text>
+<text x="1862" y="2903" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="2903" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="2915" x2="3150" y2="2915" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="2915" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="2937" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">CONVERSATION</text>
+<text x="662" y="2937" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">contains</text>
+<text x="1262" y="2937" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">MESSAGE</text>
+<text x="1862" y="2937" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="2937" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="2949" x2="3150" y2="2949" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="2971" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="2971" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">sends</text>
+<text x="1262" y="2971" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">MESSAGE</text>
+<text x="1862" y="2971" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="2971" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="2983" x2="3150" y2="2983" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="2983" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3005" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3005" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">saves</text>
+<text x="1262" y="3005" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">FAVORITE</text>
+<text x="1862" y="3005" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3005" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3017" x2="3150" y2="3017" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="3039" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="662" y="3039" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">saved_as</text>
+<text x="1262" y="3039" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">FAVORITE</text>
+<text x="1862" y="3039" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3039" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3051" x2="3150" y2="3051" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="3051" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3073" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3073" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">views</text>
+<text x="1262" y="3073" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">VIEWED_LISTING</text>
+<text x="1862" y="3073" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3073" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3085" x2="3150" y2="3085" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="3107" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="662" y="3107" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">viewed_item</text>
+<text x="1262" y="3107" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">VIEWED_LISTING</text>
+<text x="1862" y="3107" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3107" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3119" x2="3150" y2="3119" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="3119" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3141" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="662" y="3141" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">has_prices</text>
+<text x="1262" y="3141" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">PRICE_HISTORY</text>
+<text x="1862" y="3141" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3141" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3153" x2="3150" y2="3153" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="3175" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="662" y="3175" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">has_comments</text>
+<text x="1262" y="3175" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ROOM_COMMENT</text>
+<text x="1862" y="3175" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3175" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3187" x2="3150" y2="3187" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="3187" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3209" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3209" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">writes</text>
+<text x="1262" y="3209" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ROOM_COMMENT</text>
+<text x="1862" y="3209" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3209" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3221" x2="3150" y2="3221" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="3243" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3243" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">receives</text>
+<text x="1262" y="3243" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">OWNER_RATING</text>
+<text x="1862" y="3243" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3243" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3255" x2="3150" y2="3255" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="3255" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3277" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3277" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">submits</text>
+<text x="1262" y="3277" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">OWNER_RATING</text>
+<text x="1862" y="3277" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3277" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3289" x2="3150" y2="3289" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="3311" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="662" y="3311" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">rated_listing</text>
+<text x="1262" y="3311" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">OWNER_RATING</text>
+<text x="1862" y="3311" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3311" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3323" x2="3150" y2="3323" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="3323" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3345" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">RESERVATION</text>
+<text x="662" y="3345" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">rated_stay</text>
+<text x="1262" y="3345" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">OWNER_RATING</text>
+<text x="1862" y="3345" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3345" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..1</text>
+<line x1="50" y1="3357" x2="3150" y2="3357" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="3379" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3379" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">receives</text>
+<text x="1262" y="3379" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">NOTIFICATION</text>
+<text x="1862" y="3379" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3379" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3391" x2="3150" y2="3391" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="3391" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3413" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3413" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">triggers</text>
+<text x="1262" y="3413" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">NOTIFICATION</text>
+<text x="1862" y="3413" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3413" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3425" x2="3150" y2="3425" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="3447" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="662" y="3447" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">optional_listing</text>
+<text x="1262" y="3447" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">NOTIFICATION</text>
+<text x="1862" y="3447" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..1</text>
+<text x="2512" y="3447" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3459" x2="3150" y2="3459" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="3459" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3481" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">CONVERSATION</text>
+<text x="662" y="3481" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">optional_conversation</text>
+<text x="1262" y="3481" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">NOTIFICATION</text>
+<text x="1862" y="3481" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..1</text>
+<text x="2512" y="3481" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3493" x2="3150" y2="3493" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="3515" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="662" y="3515" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">announced_in</text>
+<text x="1262" y="3515" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ROOM_ALERT</text>
+<text x="1862" y="3515" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3515" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3527" x2="3150" y2="3527" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="3527" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3549" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3549" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">posted_by</text>
+<text x="1262" y="3549" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">ROOM_ALERT</text>
+<text x="1862" y="3549" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3549" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3561" x2="3150" y2="3561" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="3583" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3583" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">reports</text>
+<text x="1262" y="3583" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">REPORT</text>
+<text x="1862" y="3583" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3583" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3595" x2="3150" y2="3595" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="3595" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3617" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3617" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">optional_commenter</text>
+<text x="1262" y="3617" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">REPORT</text>
+<text x="1862" y="3617" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..1</text>
+<text x="2512" y="3617" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3629" x2="3150" y2="3629" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="3651" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">LISTING</text>
+<text x="662" y="3651" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">optional_listing</text>
+<text x="1262" y="3651" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">REPORT</text>
+<text x="1862" y="3651" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..1</text>
+<text x="2512" y="3651" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3663" x2="3150" y2="3663" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="50" y="3663" width="3100" height="34" fill="#f1f5f9"/>
+<text x="62" y="3685" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">USER_PROFILE</text>
+<text x="662" y="3685" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">administers</text>
+<text x="1262" y="3685" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">AUDIT_LOG</text>
+<text x="1862" y="3685" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">1</text>
+<text x="2512" y="3685" font-family="Arial,sans-serif" font-size="13" fill="#0f172a">0..*</text>
+<line x1="50" y1="3697" x2="3150" y2="3697" stroke="#cbd5e1" stroke-width="1"/>
+<text x="50" y="3725" font-family="Arial,sans-serif" font-size="13" fill="#475569">Cardinality is shown at each end: 1 = exactly one, 0..1 = optional one, 0..* = zero or more. FK columns name their referenced table.</text>
+</svg>

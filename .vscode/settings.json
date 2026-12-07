@@ -2,5 +2,6 @@
     "java.configuration.updateBuildConfiguration": "interactive",
     "java.import.exclusions": [
         "**/android/**"
-    ]
+    ],
+    "cmake.ignoreCMakeListsMissing": true
 }

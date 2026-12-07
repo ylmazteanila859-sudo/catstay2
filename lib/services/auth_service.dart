@@ -19,6 +19,34 @@ class AuthService {
   static Future<void> signIn(String email, String password) =>
       _auth.signInWithEmailAndPassword(email: email.trim(), password: password);
 
+  static Future<void> restoreMissingProfile(
+    User user, {
+    required String role,
+  }) async {
+    if (role != 'student' && role != 'owner') {
+      throw ArgumentError.value(role, 'role', 'Must be student or owner.');
+    }
+
+    final ref = _db.collection('users').doc(user.uid);
+    await _db.runTransaction((transaction) async {
+      final profile = await transaction.get(ref);
+      if (profile.exists) return;
+
+      final email = user.email ?? '';
+      final displayName = user.displayName?.trim();
+      transaction.set(ref, {
+        'name': displayName == null || displayName.isEmpty
+            ? email.split('@').first
+            : displayName,
+        'email': email,
+        'role': role,
+        'status': 'active',
+        'approved': false,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    });
+  }
+
   /// [role] is 'student' or 'owner'. Admins are created manually (see README).
   static Future<void> signUp({
     required String email,

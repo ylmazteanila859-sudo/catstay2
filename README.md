@@ -10,6 +10,10 @@ firebase deploy --only firestore:rules
 
 The root `firebase.json` points to `catstay/firestore.rules`; `.firebaserc` selects the correct project by default.
 
+## Recovering after Firestore data is deleted
+
+Deleting Firestore documents does not delete Firebase Authentication accounts. If a signed-in account has no `users/{uid}` profile, CatStay now offers to recreate it instead of leaving the app on the loading screen. The person must select their account type; a restored owner profile is unapproved until an admin approves it again. Deleted listings and other Firestore data must be restored from a backup separately.
+
 ## Favorites, ratings and comments
 
 Signed-in students can save rooms to the **Saved** tab and leave one editable comment per room. Students can rate an owner after marking an owner-confirmed reservation completed; completion is available on or after the selected move-in date. Each student can update their rating for an owner, and room comments can be reported to admins.

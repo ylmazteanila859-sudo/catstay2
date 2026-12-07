@@ -73,8 +73,14 @@ class AuthGate extends StatelessWidget {
         child: StreamBuilder<AppUser?>(
           stream: AuthService.userStream(fbUser.uid),
           builder: (context, us) {
+            if (us.hasError) {
+              return _ProfileLoadError(error: us.error.toString());
+            }
+            if (us.connectionState == ConnectionState.waiting) {
+              return const _Splash();
+            }
             final u = us.data;
-            if (u == null) return const _Splash();
+            if (u == null) return _MissingProfileScreen(user: fbUser);
             if (u.isBlocked) return _BlockedScreen(user: u);
             switch (u.role) {
               case 'owner':
@@ -125,6 +131,145 @@ class _Splash extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       const Scaffold(body: Center(child: CircularProgressIndicator()));
+}
+
+class _MissingProfileScreen extends StatefulWidget {
+  final User user;
+  const _MissingProfileScreen({required this.user});
+
+  @override
+  State<_MissingProfileScreen> createState() => _MissingProfileScreenState();
+}
+
+class _MissingProfileScreenState extends State<_MissingProfileScreen> {
+  String role = 'student';
+  bool restoring = false;
+  String? error;
+
+  Future<void> _restore() async {
+    setState(() {
+      restoring = true;
+      error = null;
+    });
+    try {
+      await AuthService.restoreMissingProfile(widget.user, role: role);
+    } catch (e) {
+      if (mounted) {
+        setState(() => error = 'Could not restore your profile: $e');
+      }
+    } finally {
+      if (mounted) setState(() => restoring = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: const Text('Restore account'),
+      actions: [
+        TextButton(
+          onPressed: restoring ? null : AuthService.signOut,
+          child: const Text('Sign out'),
+        ),
+      ],
+    ),
+    body: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 480),
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'Your account profile is missing from the database. '
+                'Choose an account type to recreate it.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 12,
+                children: [
+                  ChoiceChip(
+                    label: const Text('Student'),
+                    selected: role == 'student',
+                    onSelected: restoring
+                        ? null
+                        : (selected) {
+                            if (selected) setState(() => role = 'student');
+                          },
+                  ),
+                  ChoiceChip(
+                    label: const Text('Property owner'),
+                    selected: role == 'owner',
+                    onSelected: restoring
+                        ? null
+                        : (selected) {
+                            if (selected) setState(() => role = 'owner');
+                          },
+                  ),
+                ],
+              ),
+              if (role == 'owner') ...[
+                const SizedBox(height: 8),
+                const Text(
+                  'An admin must approve the restored owner account before '
+                  'you can add listings.',
+                  textAlign: TextAlign.center,
+                ),
+              ],
+              if (error != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: restoring ? null : _restore,
+                child: Text(restoring ? 'Restoring…' : 'Restore profile'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _ProfileLoadError extends StatelessWidget {
+  final String error;
+  const _ProfileLoadError({required this.error});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Could not load your account profile. Check your connection '
+              'and try again.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(error, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: AuthService.signOut,
+              child: const Text('Sign out'),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class _BlockedScreen extends StatelessWidget {

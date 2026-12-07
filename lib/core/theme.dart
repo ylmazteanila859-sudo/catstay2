@@ -12,8 +12,10 @@ class AppColors {
   static const deep = Color(0xFF2B2250); // text (dark purple)
   static const mist = Color(0xFFF5F9FE); // page background (white-blue)
   static const sunrise = Color(0xFFF2A33A); // small accent
-  static const available = Color(0xFF5FA052); // rooms available
-  static const full = Color(0xFFD64545); // no rooms
+  static const available = Color(0xFF3F7A35); // rooms available
+  static const full = Color(0xFFC23434); // no rooms
+  static const pending = Color(0xFF865000);
+  static const muted = Color(0xFF625D70); // secondary text on light surfaces
   static const unviewedTint = Color(
     0xFFEAF6DF,
   ); // light matcha card = not viewed yet
@@ -83,11 +85,11 @@ ThemeData buildTheme(Brightness brightness) {
       .apply(bodyColor: textColor, displayColor: textColor);
   final fieldFill = isDark ? const Color(0xFF1E1A2D) : Colors.white;
   final borderColor = isDark
-      ? AppColors.purple.withValues(alpha: 80)
-      : AppColors.purple.withValues(alpha: 20);
+      ? AppColors.purple.withValues(alpha: 80 / 255)
+      : AppColors.purple.withValues(alpha: 20 / 255);
   final mutedText = isDark
       ? Colors.white70
-      : AppColors.deep.withValues(alpha: 128);
+      : AppColors.deep.withValues(alpha: 191 / 255);
 
   return base.copyWith(
     textTheme: body.copyWith(
@@ -106,7 +108,7 @@ ThemeData buildTheme(Brightness brightness) {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: fieldFill.withValues(alpha: isDark ? 220 : 230),
+      fillColor: fieldFill.withValues(alpha: (isDark ? 220 : 230) / 255),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       hintStyle: TextStyle(color: mutedText),
       prefixIconColor: AppColors.purple,
@@ -144,7 +146,7 @@ ThemeData buildTheme(Brightness brightness) {
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.purple.withValues(alpha: isDark ? 64 : 31);
+            return AppColors.purple.withValues(alpha: (isDark ? 64 : 31) / 255);
           }
           return Colors.transparent;
         }),
@@ -154,7 +156,7 @@ ThemeData buildTheme(Brightness brightness) {
           }
           return isDark
               ? Colors.white70
-              : AppColors.deep.withValues(alpha: 179);
+              : AppColors.deep.withValues(alpha: 179 / 255);
         }),
         shape: WidgetStateProperty.all(
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

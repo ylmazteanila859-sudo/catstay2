@@ -207,18 +207,7 @@ class _Hero extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.all(7),
-                          decoration: const BoxDecoration(
-                            gradient: AppGradients.matcha,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.home_rounded,
-                            color: Colors.white,
-                            size: 20,
-                          ),
-                        ),
+                        const AppLogo(size: 36, borderRadius: 11),
                         const SizedBox(width: 8),
                         Text(
                           'CatStay',

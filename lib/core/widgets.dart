@@ -5,6 +5,24 @@ import '../models.dart';
 import 'config.dart';
 import 'theme.dart';
 
+class AppLogo extends StatelessWidget {
+  final double size;
+  final double borderRadius;
+
+  const AppLogo({super.key, this.size = 48, this.borderRadius = 14});
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(borderRadius),
+    child: Image.asset(
+      'assets/images/branding/catstay_logo.png',
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+    ),
+  );
+}
+
 /// Soft gradient page background with two light decorative circles.
 class GradientBg extends StatelessWidget {
   final Widget child;
@@ -191,9 +209,7 @@ class NetImage extends StatelessWidget {
 
 Widget _photoFallback() => Container(
   decoration: const BoxDecoration(gradient: AppGradients.sky),
-  child: const Center(
-    child: Icon(Icons.home_work_outlined, size: 48, color: Colors.white),
-  ),
+  child: const Center(child: AppLogo(size: 56)),
 );
 
 /// True when the listing has no photo of its own and a sample photo is being shown.
@@ -268,8 +284,8 @@ class AvailBadge extends StatelessWidget {
 Color statusColor(String s) => switch (s) {
   'confirmed' || 'completed' || 'approved' => AppColors.available,
   'declined' || 'hidden' => AppColors.full,
-  'cancelled' => Colors.grey,
-  _ => Colors.orange,
+  'cancelled' => AppColors.muted,
+  _ => AppColors.pending,
 };
 
 class StatusChip extends StatelessWidget {

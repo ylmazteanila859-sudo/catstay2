@@ -138,9 +138,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     Container(
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 36),
+                        color: Colors.white.withValues(alpha: 36 / 255),
                         borderRadius: BorderRadius.circular(26),
-                        border: Border.all(color: Colors.white.withValues(alpha: 46)),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 46 / 255),
+                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -148,10 +150,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           Container(
                             width: 52,
                             height: 52,
-                            decoration: const BoxDecoration(
-                              gradient: AppGradients.button,
-                              shape: BoxShape.circle,
-                              boxShadow: [
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: const [
                                 BoxShadow(
                                   color: Color(0x1A2B2250),
                                   blurRadius: 16,
@@ -159,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               ],
                             ),
-                            child: const Icon(Icons.home_rounded, color: Colors.white),
+                            child: const AppLogo(size: 52, borderRadius: 16),
                           ),
                           const SizedBox(width: 12),
                           Column(
@@ -167,16 +168,20 @@ class _LoginScreenState extends State<LoginScreen> {
                             children: [
                               Text(
                                 'CatStay',
-                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                                style: Theme.of(context).textTheme.titleLarge
+                                    ?.copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w700,
+                                    ),
                               ),
                               Text(
                                 'Boarding houses near CatSU',
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: Colors.white.withValues(alpha: 204),
-                                ),
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: Colors.white.withValues(
+                                        alpha: 204,
+                                      ),
+                                    ),
                               ),
                             ],
                           ),
@@ -193,25 +198,30 @@ class _LoginScreenState extends State<LoginScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
                               decoration: BoxDecoration(
                                 color: AppColors.lilacLight,
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: Text(
                                 isLogin ? 'Welcome back' : 'Create account',
-                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  color: AppColors.deep,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(
+                                      color: AppColors.deep,
+                                      fontWeight: FontWeight.w700,
+                                    ),
                               ),
                             ),
                             const SizedBox(height: 18),
                             Text(
-                              isLogin ? 'Sign in to continue' : 'Join the CatStay community',
-                              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                color: AppColors.deep,
-                              ),
+                              isLogin
+                                  ? 'Sign in to continue'
+                                  : 'Join the CatStay community',
+                              style: Theme.of(context).textTheme.headlineSmall
+                                  ?.copyWith(color: AppColors.deep),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 22),
@@ -245,7 +255,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 controller: name,
                                 decoration: const InputDecoration(
                                   labelText: 'Full name',
-                                  prefixIcon: Icon(Icons.person_outline_rounded),
+                                  prefixIcon: Icon(
+                                    Icons.person_outline_rounded,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 12),
@@ -264,10 +276,14 @@ class _LoginScreenState extends State<LoginScreen> {
                               obscureText: hide,
                               decoration: InputDecoration(
                                 labelText: 'Password',
-                                prefixIcon: const Icon(Icons.lock_outline_rounded),
+                                prefixIcon: const Icon(
+                                  Icons.lock_outline_rounded,
+                                ),
                                 suffixIcon: IconButton(
                                   icon: Icon(
-                                    hide ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                                    hide
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
                                   ),
                                   onPressed: () => setState(() => hide = !hide),
                                 ),
@@ -278,14 +294,21 @@ class _LoginScreenState extends State<LoginScreen> {
                                 padding: const EdgeInsets.only(top: 14),
                                 child: Container(
                                   width: double.infinity,
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 10,
+                                  ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.full.withValues(alpha: 20),
+                                    color: AppColors.full.withValues(
+                                      alpha: 20 / 255,
+                                    ),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Text(
                                     error!,
-                                    style: const TextStyle(color: AppColors.full),
+                                    style: const TextStyle(
+                                      color: AppColors.full,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -296,13 +319,17 @@ class _LoginScreenState extends State<LoginScreen> {
                                 onPressed: busy ? null : _submit,
                                 style: FilledButton.styleFrom(
                                   backgroundColor: AppColors.purple,
-                                  padding: const EdgeInsets.symmetric(vertical: 18),
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 18,
+                                  ),
                                 ),
                                 child: Text(
                                   busy
                                       ? 'Please wait…'
                                       : (isLogin ? 'Log in' : 'Sign up'),
-                                  style: const TextStyle(fontWeight: FontWeight.w700),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ),
@@ -310,7 +337,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               Padding(
                                 padding: const EdgeInsets.only(top: 8),
                                 child: TextButton(
-                                  onPressed: busy ? null : () => _sendPasswordReset(messenger),
+                                  onPressed: busy
+                                      ? null
+                                      : () => _sendPasswordReset(messenger),
                                   child: const Text('Forgot password?'),
                                 ),
                               ),
@@ -324,7 +353,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 isLogin
                                     ? 'No account yet? Sign up'
                                     : 'Already have an account? Log in',
-                                style: const TextStyle(fontWeight: FontWeight.w600),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ],
